@@ -1,0 +1,51 @@
+services:
+  transfusion-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: transfusion-time-detector
+    volumes:
+      # 挂载本地数据目录到容器
+      - ./data:/app/data:ro
+      # 挂载输出目录（写入检测结果）
+      - transfusion-output:/app/output
+      # 挂载日志目录
+      - transfusion-logs:/app/logs
+      # 挂载自定义配置（可选）
+      - ./data/sample_config.json:/app/data/sample_config.json:ro
+    environment:
+      - NODE_ENV=production
+      - DATA_DIR=/app/data
+      - OUTPUT_DIR=/app/output
+      - LOG_LEVEL=info
+    entrypoint: ["node", "dist/index.js"]
+    command: ["detect", "--data", "/app/data", "--output", "/app/output"]
+    restart: "no"
+
+  # Web 报告服务（可选）
+  report-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: transfusion-report-server
+    volumes:
+      - transfusion-output:/app/output:ro
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+    entrypoint: ["node", "-e"]
+    command: >
+      ["const http=require('http'),fs=require('fs'),p=require('path');
+      http.createServer((req,res)=>{
+        let f=p.join('/app/output',req.url==='/'?'alerts.html':req.url);
+        if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':f.endsWith('.json')?'application/json':'text/html;charset=utf-8'});fs.createReadStream(f).pipe(res);}
+        else{res.writeHead(404);res.end('Not Found');}
+      }).listen(8080);console.log('Report server running at http://localhost:8080');"]
+    restart: "no"
+    profiles:
+      - web
+
+volumes:
+  transfusion-output:
+  transfusion-logs:

@@ -1,0 +1,357 @@
+{
+  "generatedAt": "2026-04-11T15:29:25.997Z",
+  "version": "1.0.0",
+  "totalAlerts": 16,
+  "alerts": [
+    {
+      "id": "alert_specimen_before_transfusion_LB001_1775921365991",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P001的检验记录（标本号：LB001，项目：血红蛋白）采样时间为2024-01-15T00:00:00.000Z，但后续存在输血开始时间为2024-01-15T01:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P001",
+      "transfusionIds": [
+        "TX001"
+      ],
+      "specimenIds": [
+        "LB001"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.991Z",
+      "referenceTime": "2024-01-15T00:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-15T00:00:00.000Z",
+        "transfusionStartTime": "2024-01-15T01:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB005_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P002的检验记录（标本号：LB005，项目：血红蛋白）采样时间为2024-01-15T01:00:00.000Z，但后续存在输血开始时间为2024-01-15T02:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P002",
+      "transfusionIds": [
+        "TX003"
+      ],
+      "specimenIds": [
+        "LB005"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-15T01:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-15T01:00:00.000Z",
+        "transfusionStartTime": "2024-01-15T02:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB006_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P002的检验记录（标本号：LB006，项目：血小板计数）采样时间为2024-01-15T01:00:00.000Z，但后续存在输血开始时间为2024-01-15T02:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P002",
+      "transfusionIds": [
+        "TX003"
+      ],
+      "specimenIds": [
+        "LB006"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-15T01:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-15T01:00:00.000Z",
+        "transfusionStartTime": "2024-01-15T02:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB002_1775921365991",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P001的检验记录（标本号：LB002，项目：血红蛋白）采样时间为2024-01-15T02:00:00.000Z，但后续存在输血开始时间为2024-01-16T06:00:00.000Z，时间差1680分钟，疑似时间序倒置。",
+      "patientId": "P001",
+      "transfusionIds": [
+        "TX002"
+      ],
+      "specimenIds": [
+        "LB002"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.991Z",
+      "referenceTime": "2024-01-15T02:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-15T02:00:00.000Z",
+        "transfusionStartTime": "2024-01-16T06:00:00.000Z",
+        "timeDiffMs": 100800000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB003_1775921365991",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P001的检验记录（标本号：LB003，项目：血小板计数）采样时间为2024-01-15T02:00:00.000Z，但后续存在输血开始时间为2024-01-16T06:00:00.000Z，时间差1680分钟，疑似时间序倒置。",
+      "patientId": "P001",
+      "transfusionIds": [
+        "TX002"
+      ],
+      "specimenIds": [
+        "LB003"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.991Z",
+      "referenceTime": "2024-01-15T02:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-15T02:00:00.000Z",
+        "transfusionStartTime": "2024-01-16T06:00:00.000Z",
+        "timeDiffMs": 100800000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB004_1775921365991",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P001的检验记录（标本号：LB004，项目：血红蛋白）采样时间为2024-01-16T05:00:00.000Z，但后续存在输血开始时间为2024-01-16T06:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P001",
+      "transfusionIds": [
+        "TX002"
+      ],
+      "specimenIds": [
+        "LB004"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.991Z",
+      "referenceTime": "2024-01-16T05:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-16T05:00:00.000Z",
+        "transfusionStartTime": "2024-01-16T06:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB007_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P002的检验记录（标本号：LB007，项目：血红蛋白）采样时间为2024-01-16T23:00:00.000Z，但后续存在输血开始时间为2024-01-17T00:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P002",
+      "transfusionIds": [
+        "TX004"
+      ],
+      "specimenIds": [
+        "LB007"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-16T23:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-16T23:00:00.000Z",
+        "transfusionStartTime": "2024-01-17T00:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB008_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P003的检验记录（标本号：LB008，项目：血红蛋白）采样时间为2024-01-18T07:00:00.000Z，但后续存在输血开始时间为2024-01-18T08:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P003",
+      "transfusionIds": [
+        "TX005"
+      ],
+      "specimenIds": [
+        "LB008"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-18T07:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-18T07:00:00.000Z",
+        "transfusionStartTime": "2024-01-18T08:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB009_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P003的检验记录（标本号：LB009，项目：凝血酶原时间）采样时间为2024-01-18T08:00:00.000Z，但后续存在输血开始时间为2024-01-18T09:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P003",
+      "transfusionIds": [
+        "TX006"
+      ],
+      "specimenIds": [
+        "LB009"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-18T08:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-18T08:00:00.000Z",
+        "transfusionStartTime": "2024-01-18T09:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_transfusion_overlap_TX005_TX006_1775921365992",
+      "type": "transfusion_overlap",
+      "level": "critical",
+      "title": "输血事件时间重叠",
+      "description": "患者P003存在时间重叠的输血记录：输血号TX005（2024-01-18T08:00:00.000Z ~ 2024-01-18T09:30:00.000Z，红细胞悬液）与输血号TX006（2024-01-18T09:00:00.000Z ~ 2024-01-18T10:00:00.000Z，血浆）重叠约30分钟。",
+      "patientId": "P003",
+      "transfusionIds": [
+        "TX005",
+        "TX006"
+      ],
+      "specimenIds": [],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-18T09:00:00.000Z",
+      "metadata": {
+        "overlapStart": "2024-01-18T09:00:00.000Z",
+        "overlapEnd": "2024-01-18T09:30:00.000Z",
+        "overlapMs": 1800000,
+        "t1StartTime": "2024-01-18T08:00:00.000Z",
+        "t1EndTime": "2024-01-18T09:30:00.000Z",
+        "t2StartTime": "2024-01-18T09:00:00.000Z",
+        "t2EndTime": "2024-01-18T10:00:00.000Z",
+        "t1BloodProduct": "红细胞悬液",
+        "t2BloodProduct": "血浆"
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB010_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P004的检验记录（标本号：LB010，项目：血红蛋白）采样时间为2024-01-18T22:00:00.000Z，但后续存在输血开始时间为2024-01-18T23:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P004",
+      "transfusionIds": [
+        "TX007"
+      ],
+      "specimenIds": [
+        "LB010"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-18T22:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-18T22:00:00.000Z",
+        "transfusionStartTime": "2024-01-18T23:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB011_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P004的检验记录（标本号：LB011，项目：血红蛋白）采样时间为2024-01-19T11:00:00.000Z，但后续存在输血开始时间为2024-01-19T12:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P004",
+      "transfusionIds": [
+        "TX008"
+      ],
+      "specimenIds": [
+        "LB011"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-19T11:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-19T11:00:00.000Z",
+        "transfusionStartTime": "2024-01-19T12:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB012_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P005的检验记录（标本号：LB012，项目：血红蛋白）采样时间为2024-01-20T02:00:00.000Z，但后续存在输血开始时间为2024-01-20T03:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P005",
+      "transfusionIds": [
+        "TX009"
+      ],
+      "specimenIds": [
+        "LB012"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-20T02:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-20T02:00:00.000Z",
+        "transfusionStartTime": "2024-01-20T03:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_before_transfusion_LB013_1775921365992",
+      "type": "specimen_before_transfusion",
+      "level": "critical",
+      "title": "检验采样时间早于输血开始",
+      "description": "患者P005的检验记录（标本号：LB013，项目：血小板计数）采样时间为2024-01-20T06:00:00.000Z，但后续存在输血开始时间为2024-01-20T07:00:00.000Z，时间差60分钟，疑似时间序倒置。",
+      "patientId": "P005",
+      "transfusionIds": [
+        "TX010"
+      ],
+      "specimenIds": [
+        "LB013"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-20T06:00:00.000Z",
+      "metadata": {
+        "specimenTime": "2024-01-20T06:00:00.000Z",
+        "transfusionStartTime": "2024-01-20T07:00:00.000Z",
+        "timeDiffMs": 3600000
+      }
+    },
+    {
+      "id": "alert_specimen_time_exceeds_limit_LB004_1775921365992",
+      "type": "specimen_time_exceeds_limit",
+      "level": "warning",
+      "title": "输血后采样间隔超限",
+      "description": "患者P001的检验记录（标本号：LB004，项目：血红蛋白）采样时间为2024-01-16T05:00:00.000Z，距离输血结束时间2024-01-15T03:30:00.000Z已过1天1小时，超过合理上限（建议≤24小时）。",
+      "patientId": "P001",
+      "transfusionIds": [
+        "TX001"
+      ],
+      "specimenIds": [
+        "LB004"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-16T05:00:00.000Z",
+      "metadata": {
+        "transfusionEndTime": "2024-01-15T03:30:00.000Z",
+        "specimenTime": "2024-01-16T05:00:00.000Z",
+        "timeDiffMs": 91800000,
+        "timeDiffHours": 25,
+        "bloodProduct": "红细胞悬液"
+      }
+    },
+    {
+      "id": "alert_specimen_time_exceeds_limit_LB007_1775921365992",
+      "type": "specimen_time_exceeds_limit",
+      "level": "warning",
+      "title": "输血后采样间隔超限",
+      "description": "患者P002的检验记录（标本号：LB007，项目：血红蛋白）采样时间为2024-01-16T23:00:00.000Z，距离输血结束时间2024-01-15T03:00:00.000Z已过1天20小时，超过合理上限（建议≤24小时）。",
+      "patientId": "P002",
+      "transfusionIds": [
+        "TX003"
+      ],
+      "specimenIds": [
+        "LB007"
+      ],
+      "detectedAt": "2026-04-11T15:29:25.992Z",
+      "referenceTime": "2024-01-16T23:00:00.000Z",
+      "metadata": {
+        "transfusionEndTime": "2024-01-15T03:00:00.000Z",
+        "specimenTime": "2024-01-16T23:00:00.000Z",
+        "timeDiffMs": 158400000,
+        "timeDiffHours": 44,
+        "bloodProduct": "红细胞悬液"
+      }
+    }
+  ],
+  "summary": {
+    "criticalCount": 14,
+    "warningCount": 2,
+    "infoCount": 0
+  }
+}

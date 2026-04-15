@@ -1,0 +1,49 @@
+# 依赖
+node_modules/
+
+# 编译输出（由 Docker 多阶段构建重新生成）
+dist/
+
+# 日志
+logs/
+*.log
+
+# 输出文件
+output/
+
+# 测试
+coverage/
+test-output/
+*.test.ts
+*.spec.ts
+__tests__/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 环境文件
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.github/
+*.md
+!README.md
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+__pycache__/

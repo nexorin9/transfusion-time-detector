@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>输血-检验时间序矛盾检测报告</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+    }
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .header .subtitle {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    .header .meta {
+      margin-top: 12px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+    /* Summary Cards */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card.critical {
+      border-left: 4px solid #dc3545;
+    }
+    .card.warning {
+      border-left: 4px solid #ffc107;
+    }
+    .card.info {
+      border-left: 4px solid #17a2b8;
+    }
+    .card.total {
+      border-left: 4px solid #28a745;
+    }
+    .card-value {
+      font-size: 36px;
+      font-weight: bold;
+      color: #333;
+    }
+    .card-label {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+    }
+    /* Navigation Tabs */
+    .nav-tabs {
+      background: white;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      padding: 10px 20px;
+      border: none;
+      background: #e9ecef;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: #495057;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover {
+      background: #dee2e6;
+    }
+    .nav-tab.active {
+      background: #1a73e8;
+      color: white;
+    }
+    /* Section */
+    .section {
+      background: white;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e9ecef;
+    }
+    /* Alert Table */
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar input {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 200px;
+    }
+    .filter-bar select {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .filter-bar .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge-critical { background: #f8d7da; color: #721c24; }
+    .badge-warning { background: #fff3cd; color: #856404; }
+    .badge-info { background: #d1ecf1; color: #0c5460; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      font-size: 13px;
+      color: #495057;
+      text-transform: uppercase;
+    }
+    tr:hover {
+      background: #f8f9fa;
+    }
+    .alert-level {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .alert-level.critical {
+      background: #dc3545;
+      color: white;
+    }
+    .alert-level.warning {
+      background: #ffc107;
+      color: #333;
+    }
+    .alert-level.info {
+      background: #17a2b8;
+      color: white;
+    }
+    .alert-type {
+      font-size: 13px;
+      color: #495057;
+    }
+    .patient-id {
+      font-family: "Consolas", "Monaco", monospace;
+      font-size: 13px;
+      background: #e9ecef;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    /* Expandable Details */
+    .detail-row {
+      display: none;
+      background: #f8f9fa;
+    }
+    .detail-row.open {
+      display: table-row;
+    }
+    .detail-content {
+      padding: 16px;
+      background: #f8f9fa;
+      border-left: 3px solid #1a73e8;
+      margin: 8px 0;
+      border-radius: 4px;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-item .label {
+      font-size: 11px;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .detail-item .value {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .toggle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #1a73e8;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .toggle-btn:hover {
+      background: #e9ecef;
+    }
+    /* Alert Detail Sections */
+    .detail-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #dee2e6;
+    }
+    .detail-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .detail-section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: #1a73e8;
+      border-radius: 2px;
+    }
+    .transfusion-card, .lab-card {
+      background: white;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .transfusion-card {
+      border-left: 4px solid #dc3545;
+    }
+    .lab-card {
+      border-left: 4px solid #28a745;
+    }
+    .time-diff {
+      background: #fff3cd;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+    .time-diff.critical {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .time-diff.warning {
+      background: #fff3cd;
+      color: #856404;
+    }
+    /* Review Button */
+    .review-btn {
+      padding: 6px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .review-btn.reviewed {
+      background: #28a745;
+      color: white;
+    }
+    .review-btn:not(.reviewed) {
+      background: #e9ecef;
+      color: #495057;
+    }
+    .review-btn:hover {
+      opacity: 0.85;
+    }
+    .reviewed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #d4edda;
+      color: #155724;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    /* Reviewed row styling */
+    tr.reviewed-row {
+      opacity: 0.7;
+      background: #f8fff8 !important;
+    }
+    tr.reviewed-row:hover {
+      background: #f0fff0 !important;
+    }
+    /* Chart Container */
+    .chart-container {
+      width: 100%;
+      height: 400px;
+    }
+    /* Timeline SVG */
+    .timeline-container {
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+    .timeline-svg {
+      min-width: 100%;
+      height: auto;
+    }
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 13px;
+    }
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+    .empty-state .icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    /* Page visibility */
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🩸 输血-检验时间序矛盾检测报告</h1>
+      <div class="subtitle">辅助输血科/医务科主动核查输血与检验记录的时间序矛盾</div>
+      <div class="meta">
+        <span id="report-time"></span> |
+        <span id="report-version"></span>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards" id="summary-cards">
+      <!-- Populated by JavaScript -->
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('summary')">📊 统计概览</button>
+      <button class="nav-tab" onclick="showPage('alerts')">⚠️ 告警明细</button>
+      <button class="nav-tab" onclick="showPage('timeline')">📅 时间线图</button>
+    </div>
+
+    <!-- Summary Page -->
+    <div id="page-summary" class="page active">
+      <div class="section">
+        <h2 class="section-title">检测统计概览</h2>
+        <div id="summary-chart" class="chart-container"></div>
+      </div>
+      <div class="section">
+        <h2 class="section-title">告警级别分布</h2>
+        <div id="level-chart" class="chart-container"></div>
+      </div>
+    </div>
+
+    <!-- Alerts Page -->
+    <div id="page-alerts" class="page">
+      <div class="section">
+        <h2 class="section-title">告警明细表</h2>
+        <div class="filter-bar">
+          <input type="text" id="patient-filter" placeholder="搜索患者ID..." oninput="filterTable()">
+          <select id="level-filter" onchange="filterTable()">
+            <option value="">全部级别</option>
+            <option value="critical">严重 (Critical)</option>
+            <option value="warning">警告 (Warning)</option>
+            <option value="info">提示 (Info)</option>
+          </select>
+          <select id="type-filter" onchange="filterTable()">
+            <option value="">全部类型</option>
+            <option value="specimen_before_transfusion">检验采样在输血前</option>
+            <option value="reaction_time_reversed">输血反应时间倒置</option>
+            <option value="specimen_time_window_too_short">采样时间窗过短</option>
+            <option value="severe_abnormal_no_reaction">严重异常但无反应记录</option>
+            <option value="transfusion_overlap">输血事件重叠</option>
+            <option value="specimen_time_exceeds_limit">采样时间超过上限</option>
+          </select>
+          <span class="badge badge-critical" id="critical-count">严重: 0</span>
+          <span class="badge badge-warning" id="warning-count">警告: 0</span>
+          <span class="badge badge-info" id="info-count">提示: 0</span>
+        </div>
+        <table id="alerts-table">
+          <thead>
+            <tr>
+              <th style="width: 40px;"></th>
+              <th>患者ID</th>
+              <th>告警类型</th>
+              <th>级别</th>
+              <th>告警描述</th>
+              <th>涉及输血</th>
+              <th>涉及检验</th>
+            </tr>
+          </thead>
+          <tbody id="alerts-tbody">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Timeline Page -->
+    <div id="page-timeline" class="page">
+      <div class="section">
+        <h2 class="section-title">患者时间线视图</h2>
+        <div class="filter-bar">
+          <select id="timeline-patient" onchange="renderPatientTimeline()">
+            <option value="">选择患者...</option>
+          </select>
+        </div>
+        <div id="timeline-container" class="timeline-container">
+          <!-- SVG Timeline rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>输血-检验时间序矛盾检测引擎 | 由 AI 辅助检测</p>
+    </div>
+  </div>
+
+  <script id="report-data" type="application/json">
+    {{REPORT_DATA}}
+  </script>
+
+  <script>
+    // Alert type display names in Chinese
+    const ALERT_TYPE_NAMES = {
+      'specimen_before_transfusion': '检验采样在输血前',
+      'reaction_time_reversed': '输血反应时间倒置',
+      'specimen_time_window_too_short': '采样时间窗过短',
+      'severe_abnormal_no_reaction': '严重异常但无反应记录',
+      'transfusion_overlap': '输血事件重叠',
+      'specimen_time_exceeds_limit': '采样时间超过上限',
+      'unknown': '未知类型'
+    };
+
+    // Parse report data
+    const reportData = JSON.parse(document.getElementById('report-data').textContent);
+
+    // Initialize report
+    function initReport() {
+      document.getElementById('report-time').textContent = '生成时间: ' + new Date(reportData.generatedAt).toLocaleString('zh-CN');
+      document.getElementById('report-version').textContent = '版本: ' + reportData.version;
+
+      renderSummaryCards();
+      renderAlertsTable();
+      renderCharts();
+      populatePatientSelect();
+      initStorage();
+    }
+
+    // Render summary cards
+    function renderSummaryCards() {
+      const cards = [
+        { class: 'total', value: reportData.stats.totalEvents, label: '输血事件总数' },
+        { class: 'total', value: reportData.stats.totalLabs, label: '检验记录总数' },
+        { class: 'critical', value: reportData.stats.criticalCount, label: '严重告警' },
+        { class: 'warning', value: reportData.stats.warningCount, label: '警告告警' },
+        { class: 'info', value: reportData.stats.infoCount, label: '提示告警' }
+      ];
+
+      const container = document.getElementById('summary-cards');
+      container.innerHTML = cards.map(card => `
+        <div class="card ${card.class}">
+          <div class="card-value">${card.value}</div>
+          <div class="card-label">${card.label}</div>
+        </div>
+      `).join('');
+
+      // Update filter badges
+      document.getElementById('critical-count').textContent = '严重: ' + reportData.stats.criticalCount;
+      document.getElementById('warning-count').textContent = '警告: ' + reportData.stats.warningCount;
+      document.getElementById('info-count').textContent = '提示: ' + reportData.stats.infoCount;
+    }
+
+    // Render alerts table
+    function renderAlertsTable() {
+      const tbody = document.getElementById('alerts-tbody');
+      const alerts = reportData.alerts;
+
+      if (alerts.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <div class="icon">✅</div>
+                <p>未检测到时间序矛盾，一切正常！</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = alerts.map((alert, idx) => {
+        const isReviewed = isAlertReviewed(alert.id);
+        const reviewedClass = isReviewed ? 'reviewed-row' : '';
+        return `
+        <tr data-alert-index="${idx}" onclick="toggleDetail(${idx})" class="${reviewedClass}" id="row-${idx}">
+          <td><button class="toggle-btn" id="btn-${idx}">▶</button></td>
+          <td><span class="patient-id">${escapeHtml(alert.patientId)}</span>${isReviewed ? ' <span class="reviewed-badge">✓ 已核查</span>' : ''}</td>
+          <td class="alert-type">${ALERT_TYPE_NAMES[alert.type] || alert.type}</td>
+          <td><span class="alert-level ${alert.level}">${alert.level.toUpperCase()}</span></td>
+          <td>${escapeHtml(alert.description)}</td>
+          <td>${alert.transfusionIds.length > 0 ? alert.transfusionIds.map(id => `<span class="patient-id">${escapeHtml(id)}</span>`).join(' ') : '-'}</td>
+          <td>${alert.specimenIds.length > 0 ? alert.specimenIds.map(id => `<span class="patient-id">${escapeHtml(id)}</span>`).join(' ') : '-'}</td>
+        </tr>
+        <tr class="detail-row" id="detail-${idx}">
+          <td colspan="7">
+            <div class="detail-content">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr);">
+                  <div class="detail-item">
+                    <span class="label">告警ID</span>
+                    <span class="value">${escapeHtml(alert.id)}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">告警类型</span>
+                    <span class="value">${ALERT_TYPE_NAMES[alert.type] || alert.type}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">告警级别</span>
+                    <span class="value">${alert.level.toUpperCase()}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">检测时间</span>
+                    <span class="value">${new Date(alert.detectedAt).toLocaleString('zh-CN')}</span>
+                  </div>
+                </div>
+                <button class="review-btn ${isReviewed ? 'reviewed' : ''}" id="review-btn-${idx}" onclick="event.stopPropagation(); toggleReview('${alert.id}', ${idx})">
+                  ${isReviewed ? '✓ 已核查' : '标记已核查'}
+                </button>
+              </div>
+              ${renderTimeDiff(alert)}
+              ${renderRelatedTransfusions(alert)}
+              ${renderRelatedLabs(alert)}
+              ${renderMetadata(alert)}
+              ${renderLLMSuggestion(alert)}
+            </div>
+          </td>
+        </tr>
+      `}).join('');
+    }
+
+    // Render time difference calculation
+    function renderTimeDiff(alert) {
+      if (!alert.metadata) return '';
+
+      const meta = alert.metadata;
+      let html = '<div class="detail-section"><div class="detail-section-title">时间差计算</div>';
+
+      // Calculate various time differences based on alert type
+      if (alert.type === 'specimen_before_transfusion') {
+        const timeDiff = meta.timeDifferenceMinutes || 0;
+        html += `<div class="time-diff critical">⚠️ 检验采样比输血开始时间提前了 ${Math.abs(timeDiff).toFixed(1)} 分钟</div>`;
+      } else if (alert.type === 'reaction_time_reversed') {
+        const timeDiff = meta.timeDifferenceMinutes || 0;
+        html += `<div class="time-diff critical">⚠️ 输血反应记录时间比输血开始时间提前了 ${Math.abs(timeDiff).toFixed(1)} 分钟（因果倒置）</div>`;
+      } else if (alert.type === 'specimen_time_window_too_short') {
+        const timeDiff = meta.timeDifferenceMinutes || 0;
+        const windowThreshold = meta.windowThresholdMinutes || 30;
+        html += `<div class="time-diff warning">⚠️ 输血结束到检验采样仅 ${Math.abs(timeDiff).toFixed(1)} 分钟（< ${windowThreshold} 分钟时间窗过短）</div>`;
+      } else if (alert.type === 'specimen_time_exceeds_limit') {
+        const timeDiff = meta.timeDifferenceMinutes || 0;
+        const limit = meta.timeLimitMinutes || 240;
+        html += `<div class="time-diff warning">⚠️ 输血结束到检验采样间隔 ${Math.abs(timeDiff).toFixed(1)} 分钟（> ${limit} 分钟超出上限）</div>`;
+      } else if (meta.timeDifferenceMinutes !== undefined) {
+        html += `<div class="time-diff">时间差: ${Math.abs(meta.timeDifferenceMinutes).toFixed(1)} 分钟</div>`;
+      }
+
+      html += '</div>';
+      return html;
+    }
+
+    // Render related transfusion records
+    function renderRelatedTransfusions(alert) {
+      if (!alert.transfusionIds || alert.transfusionIds.length === 0) return '';
+
+      const patient = reportData.patients.find(p => p.patientId === alert.patientId);
+      if (!patient) return '';
+
+      const relatedTransfusions = patient.transfusions.filter(t => alert.transfusionIds.includes(t.transfusionId));
+      if (relatedTransfusions.length === 0) return '';
+
+      let html = '<div class="detail-section"><div class="detail-section-title">涉及输血记录</div>';
+      relatedTransfusions.forEach(t => {
+        html += `
+          <div class="transfusion-card">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="label">输血ID</span>
+                <span class="value">${escapeHtml(t.transfusionId)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">血制品</span>
+                <span class="value">${escapeHtml(t.bloodProduct)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">输血量</span>
+                <span class="value">${t.volumeMl} ml</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">开始时间</span>
+                <span class="value">${new Date(t.startTime).toLocaleString('zh-CN')}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">结束时间</span>
+                <span class="value">${new Date(t.endTime).toLocaleString('zh-CN')}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">输血时长</span>
+                <span class="value">${((new Date(t.endTime).getTime() - new Date(t.startTime).getTime()) / 60000).toFixed(1)} 分钟</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">反应记录</span>
+                <span class="value">${t.reactionRecorded ? (t.reactionType || '有反应') + (t.reactionTime ? ' @ ' + new Date(t.reactionTime).toLocaleString('zh-CN') : '') : '无'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    // Render related lab records
+    function renderRelatedLabs(alert) {
+      if (!alert.specimenIds || alert.specimenIds.length === 0) return '';
+
+      const patient = reportData.patients.find(p => p.patientId === alert.patientId);
+      if (!patient) return '';
+
+      const relatedLabs = patient.labs.filter(l => alert.specimenIds.includes(l.specimenId));
+      if (relatedLabs.length === 0) return '';
+
+      let html = '<div class="detail-section"><div class="detail-section-title">涉及检验记录</div>';
+      relatedLabs.forEach(l => {
+        html += `
+          <div class="lab-card">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="label">标本ID</span>
+                <span class="value">${escapeHtml(l.specimenId)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">检验项目</span>
+                <span class="value">${escapeHtml(l.testItem)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">检验结果</span>
+                <span class="value" style="color: ${l.abnormalFlag ? '#dc3545' : '#28a745'}; font-weight: bold;">${escapeHtml(l.resultValue)} ${escapeHtml(l.resultUnit)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">异常标志</span>
+                <span class="value">${l.abnormalFlag ? '⚠️ 异常' : '正常'}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">采样时间</span>
+                <span class="value">${new Date(l.specimenTime).toLocaleString('zh-CN')}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">结果时间</span>
+                <span class="value">${new Date(l.resultTime).toLocaleString('zh-CN')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    // Render metadata fields
+    function renderMetadata(alert) {
+      if (!alert.metadata) return '';
+
+      const skipKeys = ['timeDifferenceMinutes', 'windowThresholdMinutes', 'timeLimitMinutes'];
+      const entries = Object.entries(alert.metadata).filter(([k]) => !skipKeys.includes(k));
+
+      if (entries.length === 0) return '';
+
+      let html = '<div class="detail-section"><div class="detail-section-title">其他信息</div><div class="detail-grid">';
+      entries.forEach(([k, v]) => {
+        html += `
+          <div class="detail-item">
+            <span class="label">${escapeHtml(k)}</span>
+            <span class="value">${escapeHtml(String(v))}</span>
+          </div>
+        `;
+      });
+      html += '</div></div>';
+      return html;
+    }
+
+    // Render LLM suggestion
+    function renderLLMSuggestion(alert) {
+      if (!alert.llmSuggestion) return '';
+
+      return `
+        <div class="detail-section">
+          <div class="detail-section-title" style="color: #6f42c1;">💡 调嘱建议（Mock LLM）</div>
+          <div style="background: #f8f0ff; border: 1px solid #d0bfff; border-radius: 6px; padding: 12px; font-size: 13px; line-height: 1.8; white-space: pre-wrap;">${escapeHtml(alert.llmSuggestion)}</div>
+          <div style="margin-top: 8px; font-size: 11px; color: #888;">* 此建议为 Mock LLM 生成，仅供参考，实际临床决策请遵循规范流程</div>
+        </div>
+      `;
+    }
+
+    // Toggle detail row
+    function toggleDetail(idx) {
+      const row = document.getElementById(`detail-${idx}`);
+      const btn = document.getElementById(`btn-${idx}`);
+      row.classList.toggle('open');
+      btn.textContent = row.classList.contains('open') ? '▼' : '▶';
+    }
+
+    // Filter table
+    function filterTable() {
+      const patientFilter = document.getElementById('patient-filter').value.toLowerCase();
+      const levelFilter = document.getElementById('level-filter').value;
+      const typeFilter = document.getElementById('type-filter').value;
+
+      const rows = document.getElementById('alerts-tbody').querySelectorAll('tr');
+      let visibleCount = { critical: 0, warning: 0, info: 0 };
+
+      rows.forEach((row) => {
+        if (row.classList.contains('detail-row')) return;
+
+        const cells = row.querySelectorAll('td');
+        if (cells.length < 5) return;
+
+        // Use data attribute to get correct alert index
+        const alertIdx = parseInt(row.getAttribute('data-alert-index'), 10);
+        if (isNaN(alertIdx)) return;
+
+        const alert = reportData.alerts[alertIdx];
+        if (!alert) return;
+
+        const patientId = cells[1].textContent.toLowerCase();
+
+        const matchPatient = patientFilter === '' || patientId.includes(patientFilter);
+        const matchLevel = levelFilter === '' || alert.level === levelFilter;
+        const matchType = typeFilter === '' || alert.type === typeFilter;
+
+        row.style.display = matchPatient && matchLevel && matchType ? '' : 'none';
+
+        if (matchPatient && matchLevel && matchType && alert.level) {
+          visibleCount[alert.level]++;
+        }
+      });
+
+      // Update visible counts
+      document.getElementById('critical-count').textContent = '严重: ' + visibleCount.critical;
+      document.getElementById('warning-count').textContent = '警告: ' + visibleCount.warning;
+      document.getElementById('info-count').textContent = '提示: ' + visibleCount.info;
+    }
+
+    // Render ECharts
+    function renderCharts() {
+      // Summary pie chart
+      const summaryChart = echarts.init(document.getElementById('summary-chart'));
+      summaryChart.setOption({
+        tooltip: { trigger: 'item' },
+        legend: { bottom: 0 },
+        series: [{
+          type: 'pie',
+          radius: ['40%', '70%'],
+          avoidLabelOverlap: false,
+          itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+          label: { show: true, formatter: '{b}: {c} ({d}%)' },
+          data: [
+            { value: reportData.stats.criticalCount, name: '严重', itemStyle: { color: '#dc3545' } },
+            { value: reportData.stats.warningCount, name: '警告', itemStyle: { color: '#ffc107' } },
+            { value: reportData.stats.infoCount, name: '提示', itemStyle: { color: '#17a2b8' } }
+          ].filter(d => d.value > 0)
+        }]
+      });
+
+      // Level distribution bar chart
+      const levelChart = echarts.init(document.getElementById('level-chart'));
+      const typeCount = {};
+      reportData.alerts.forEach(alert => {
+        const name = ALERT_TYPE_NAMES[alert.type] || alert.type;
+        typeCount[name] = (typeCount[name] || 0) + 1;
+      });
+
+      levelChart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'value' },
+        yAxis: { type: 'category', data: Object.keys(typeCount), axisLabel: { fontSize: 11 } },
+        series: [{
+          type: 'bar',
+          data: Object.values(typeCount),
+          itemStyle: {
+            color: function(params) {
+              const colors = ['#dc3545', '#ffc107', '#17a2b8', '#28a745', '#6f42c1', '#fd7e14'];
+              return colors[params.dataIndex % colors.length];
+            }
+          },
+          label: { show: true, position: 'right' }
+        }]
+      });
+
+      window.addEventListener('resize', () => {
+        summaryChart.resize();
+        levelChart.resize();
+      });
+    }
+
+    // Populate patient select
+    function populatePatientSelect() {
+      const select = document.getElementById('timeline-patient');
+      const patients = [...new Set(reportData.alerts.map(a => a.patientId))];
+      patients.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        select.appendChild(opt);
+      });
+    }
+
+    // Render patient timeline
+    function renderPatientTimeline() {
+      const patientId = document.getElementById('timeline-patient').value;
+      const container = document.getElementById('timeline-container');
+
+      if (!patientId) {
+        container.innerHTML = '<p style="text-align:center;color:#666;">请选择患者查看时间线</p>';
+        return;
+      }
+
+      // Group events by patient from alerts
+      const patientAlerts = reportData.alerts.filter(a => a.patientId === patientId);
+      if (patientAlerts.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#666;">该患者无告警记录</p>';
+        return;
+      }
+
+      // Build timeline SVG
+      let svg = `<svg class="timeline-svg" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="50" y="140" width="900" height="20" fill="#e9ecef" rx="10"/>`;
+
+      // Add events
+      let x = 100;
+      patientAlerts.slice(0, 10).forEach((alert, idx) => {
+        const color = alert.level === 'critical' ? '#dc3545' : alert.level === 'warning' ? '#ffc107' : '#17a2b8';
+        const y = 100 + (idx % 3) * 50;
+        svg += `<circle cx="${x}" cy="${y}" r="15" fill="${color}" />`;
+        svg += `<text x="${x}" y="${y + 35}" text-anchor="middle" font-size="10" fill="#333">${alert.type.substring(0, 15)}</text>`;
+        svg += `<line x1="${x}" y1="${y + 15}" x2="${x}" y2="140" stroke="${color}" stroke-width="2" stroke-dasharray="4"/>`;
+        x += 80;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    // Page navigation
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Storage for reviewed status
+    function initStorage() {
+      if (!localStorage.getItem('alertReviewStatus')) {
+        localStorage.setItem('alertReviewStatus', JSON.stringify({}));
+      }
+      // Clean up old reviews for alerts that no longer exist
+      cleanupReviewStatus();
+    }
+
+    // Clean up review status for alerts not in current report
+    function cleanupReviewStatus() {
+      const reviews = getReviewStatus();
+      const currentAlertIds = new Set(reportData.alerts.map(a => a.id));
+      let changed = false;
+      Object.keys(reviews).forEach(alertId => {
+        if (!currentAlertIds.has(alertId)) {
+          delete reviews[alertId];
+          changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem('alertReviewStatus', JSON.stringify(reviews));
+      }
+    }
+
+    // Get all review statuses
+    function getReviewStatus() {
+      try {
+        return JSON.parse(localStorage.getItem('alertReviewStatus') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    // Check if an alert is reviewed
+    function isAlertReviewed(alertId) {
+      const reviews = getReviewStatus();
+      return !!reviews[alertId];
+    }
+
+    // Toggle review status for an alert
+    function toggleReview(alertId, idx) {
+      const reviews = getReviewStatus();
+      const isCurrentlyReviewed = !!reviews[alertId];
+
+      if (isCurrentlyReviewed) {
+        delete reviews[alertId];
+      } else {
+        reviews[alertId] = {
+          reviewedAt: new Date().toISOString()
+        };
+      }
+
+      localStorage.setItem('alertReviewStatus', JSON.stringify(reviews));
+
+      // Update UI
+      const row = document.getElementById(`row-${idx}`);
+      const btn = document.getElementById(`review-btn-${idx}`);
+
+      if (!isCurrentlyReviewed) {
+        row.classList.add('reviewed-row');
+        btn.classList.add('reviewed');
+        btn.innerHTML = '✓ 已核查';
+        // Add reviewed badge to patient id cell
+        const cells = row.querySelectorAll('td');
+        if (cells[1]) {
+          const patientSpan = cells[1].querySelector('.patient-id');
+          if (patientSpan && !cells[1].querySelector('.reviewed-badge')) {
+            patientSpan.insertAdjacentHTML('afterend', ' <span class="reviewed-badge">✓ 已核查</span>');
+          }
+        }
+      } else {
+        row.classList.remove('reviewed-row');
+        btn.classList.remove('reviewed');
+        btn.innerHTML = '标记已核查';
+        // Remove reviewed badge
+        const badge = row.querySelector('.reviewed-badge');
+        if (badge) badge.remove();
+      }
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Initialize on load
+    initReport();
+  </script>
+</body>
+</html>
